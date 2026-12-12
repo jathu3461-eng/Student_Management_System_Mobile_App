@@ -1,0 +1,75 @@
+﻿
+=== 1. Rejected Login (Invalid Credentials) ===
+HTTP 401 POST /login
+Response: {"error":"INVALID_CREDENTIALS","message":"Invalid email or password."}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":1,"activeSessionUsers":[],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 2. Login as Alice (stu_001) ===
+HTTP 200 POST /login
+Response: {"token":"tok_stu_001_2297bcaf8c36f279491579e4dc0b65fc","user":{"userId":"stu_001","email":"alice@edu.test","fullName":"Alice Perera","studentCode":"CS-2026-001"}}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":2,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 3a. Fetch Alice Courses ===
+HTTP 200 GET /me/courses
+Response: {"userId":"stu_001","courses":[{"courseCode":"CS101","title":"Introduction to Programming","instructor":"Dr. Nimal Fernando","credits":3,"description":"Foundational algorithms, control flow, data types, and structured problem solving."},{"courseCode":"CS102","title":"Data Structures & Algorithms","instructor":"Prof. Kavitha Raj","credits":4,"description":"Linear and non-linear data structures, recursion, sorting, and complexity analysis."},{"courseCode":"MA105","title":"Discrete Mathematics","instructor":"Dr. Ruwan Jayasinghe","credits":3,"description":"Propositional logic, set theory, combinatorics, relations, and graph theory."}],"fetchedAt":"2026-12-12T11:38:53.489Z"}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":3,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 3b. Fetch Alice Timetable (Today) ===
+HTTP 200 GET /me/timetable?date=2026-12-12
+Response: {"userId":"stu_001","date":"2026-12-12","entries":[{"entryId":"tt_a_001","userId":"stu_001","courseCode":"CS101","courseTitle":"Introduction to Programming","localDisplayDate":"2026-12-12","startTime":"09:00","endTime":"10:30","location":"Engineering Block - Room 204","instructor":"Dr. Nimal Fernando"},{"entryId":"tt_a_002","userId":"stu_001","courseCode":"CS102","courseTitle":"Data Structures & Algorithms","localDisplayDate":"2026-12-12","startTime":"11:00","endTime":"12:30","location":"Computing Lab 2","instructor":"Prof. Kavitha Raj"},{"entryId":"tt_a_003","userId":"stu_001","courseCode":"MA105","courseTitle":"Discrete Mathematics","localDisplayDate":"2026-12-12","startTime":"14:00","endTime":"15:30","location":"Science Hall B","instructor":"Dr. Ruwan Jayasinghe"}],"fetchedAt":"2026-12-12T11:38:53.559Z"}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":4,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 3c. Fetch Alice Timetable (Empty Day) ===
+HTTP 200 GET /me/timetable?date=2026-12-14
+Response: {"userId":"stu_001","date":"2026-12-14","entries":[],"fetchedAt":"2026-12-12T11:38:53.568Z"}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":5,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 3d. Fetch Alice Attendance (includes 8/10 and 0/0) ===
+HTTP 200 GET /me/attendance
+Response: {"userId":"stu_001","attendance":[{"userId":"stu_001","courseCode":"CS101","courseTitle":"Introduction to Programming","attendedSessions":8,"totalSessions":10,"percentage":80},{"userId":"stu_001","courseCode":"CS102","courseTitle":"Data Structures & Algorithms","attendedSessions":9,"totalSessions":10,"percentage":90},{"userId":"stu_001","courseCode":"MA105","courseTitle":"Discrete Mathematics","attendedSessions":0,"totalSessions":0,"percentage":null}],"fetchedAt":"2026-12-12T11:38:53.577Z"}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":6,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 4. Rejected Tampered Request (Alice -> stu_002) ===
+HTTP 403 GET /me/timetable?date=2026-12-12&userId=stu_002
+Response: {"error":"FORBIDDEN","message":"Access to another student record is denied."}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":7,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 5a. Trigger Deterministic Session Expiry ===
+HTTP 200 POST /debug/expire-token
+Response: {"ok":true,"message":"Active token(s) invalidated. Next /me/* call will return 401.","remainingSessions":0}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":7,"activeSessionUsers":[],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 5b. Alice Request After Expiry (401) ===
+HTTP 401 GET /me/courses
+Response: {"error":"UNAUTHORIZED","message":"Invalid or expired session token. Please sign in again."}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":8,"activeSessionUsers":[],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 6a. Switch Account -> Login as Kasun (stu_002) ===
+HTTP 200 POST /login
+Response: {"token":"tok_stu_002_0dca7e75c26c3c966d05c9ff881a27b6","user":{"userId":"stu_002","email":"kasun@edu.test","fullName":"Kasun Silva","studentCode":"BUS-2026-042"}}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":9,"activeSessionUsers":["stu_002"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 6b. Fetch Kasun Courses (Disjoint) ===
+HTTP 200 GET /me/courses
+Response: {"userId":"stu_002","courses":[{"courseCode":"BUS201","title":"Financial Accounting","instructor":"Ms. Dilani Perera","credits":3,"description":"Core accounting principles, ledgers, balance sheets, and financial statement analysis."},{"courseCode":"BUS202","title":"Marketing Principles","instructor":"Mr. Suresh Bandara","credits":3,"description":"Consumer behavior, market segmentation, positioning, and brand strategy."},{"courseCode":"EC204","title":"Microeconomics","instructor":"Dr. Anura Wijesekera","credits":3,"description":"Supply and demand, elasticity, market structures, and resource allocation."}],"fetchedAt":"2026-12-12T11:38:53.609Z"}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":10,"activeSessionUsers":["stu_002"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 6c. Fetch Kasun Attendance ===
+HTTP 200 GET /me/attendance
+Response: {"userId":"stu_002","attendance":[{"userId":"stu_002","courseCode":"BUS201","courseTitle":"Financial Accounting","attendedSessions":6,"totalSessions":8,"percentage":75},{"userId":"stu_002","courseCode":"BUS202","courseTitle":"Marketing Principles","attendedSessions":10,"totalSessions":10,"percentage":100},{"userId":"stu_002","courseCode":"EC204","courseTitle":"Microeconomics","attendedSessions":4,"totalSessions":10,"percentage":40}],"fetchedAt":"2026-12-12T11:38:53.614Z"}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":11,"activeSessionUsers":["stu_002"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 7a. Enable Deterministic Timeout Mode ===
+HTTP 200 POST /debug/mode
+Response: {"ok":true,"mode":"timeout","delayMs":100}
+Fixture Server State: {"mode":"timeout","delayMs":100,"requestCount":11,"activeSessionUsers":["stu_002"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 7b. Request Under Timeout Mode (504) ===
+HTTP 504 GET /me/attendance
+Response: {"error":"GATEWAY_TIMEOUT","message":"The server took too long to respond."}
+Fixture Server State: {"mode":"timeout","delayMs":100,"requestCount":12,"activeSessionUsers":["stu_002"],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+
+=== 7c. Reset Mock Server Environment ===
+HTTP 200 POST /debug/reset
+Response: {"ok":true,"message":"Mock server state, tokens, and seed fixtures reset.","fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}
+Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":0,"activeSessionUsers":[],"fixtureDates":{"today":"2026-12-12","tomorrow":"2026-12-13","emptyDay":"2026-12-14"}}

@@ -1,0 +1,21 @@
+# Node.js
+mock-server/node_modules/
+*.log
+!docs/FIXTURE_SERVICE_EVIDENCE.log
+
+# Flutter / Dart
+mobile_app/.dart_tool/
+mobile_app/.packages
+mobile_app/build/
+mobile_app/.flutter-plugins
+mobile_app/.flutter-plugins-dependencies
+mobile_app/android/.gradle/
+mobile_app/android/local.properties
+mobile_app/android/app/debug/
+mobile_app/android/app/release/
+
+# Secrets & environment files
+.env
+*.jks
+*.keystore
+key.properties

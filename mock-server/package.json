@@ -1,0 +1,14 @@
+{
+  "name": "academic-student-companion-mock-server",
+  "version": "1.0.0",
+  "description": "Reproducible local mock REST API for Academic Student Companion (APP-01)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
