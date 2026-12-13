@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/config.dart';
 import 'data/academic_repository.dart';
 import 'data/api_client.dart';
+import 'data/embedded_mock_http_client.dart';
 import 'data/local_cache_store.dart';
 import 'data/secure_token_store.dart';
 import 'state/app_controller.dart';
@@ -14,7 +15,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   final repository = AcademicRepository(
-    apiClient: ApiClient(baseUrl: AppConfig.defaultBaseUrl),
+    apiClient: ApiClient(
+      baseUrl: AppConfig.defaultBaseUrl,
+      httpClient: AppConfig.useEmbeddedMock ? EmbeddedMockHttpClient() : null,
+    ),
     tokenStore: FlutterSecureTokenStore(),
     cacheStore: LocalCacheStore(prefs),
   );
