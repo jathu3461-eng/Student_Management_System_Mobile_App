@@ -75,47 +75,35 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          // Summary Row (Course Count + Today's Sessions Count)
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final isNarrow = constraints.maxWidth < 340;
-              final cards = [
-                _SummaryMetricCard(
-                  key: const Key('home_course_count_card'),
-                  icon: Icons.menu_book_rounded,
-                  label: 'Enrolled Courses',
-                  value: coursesState.isLoading
-                      ? '...'
-                      : (courseCount?.toString() ?? '—'),
-                  onTap: () => onNavigateToTab(1),
+          // Summary Row (Course Count + Today's Sessions Count) side-by-side
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _SummaryMetricCard(
+                    key: const Key('home_course_count_card'),
+                    icon: Icons.menu_book_rounded,
+                    label: 'Enrolled Courses',
+                    value: coursesState.isLoading
+                        ? '...'
+                        : (courseCount?.toString() ?? '—'),
+                    onTap: () => onNavigateToTab(1),
+                  ),
                 ),
-                _SummaryMetricCard(
-                  icon: Icons.today_rounded,
-                  label: "Today's Classes",
-                  value: todayState.isLoading
-                      ? '...'
-                      : (todayState.data?.length.toString() ?? '—'),
-                  onTap: () => onNavigateToTab(2),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _SummaryMetricCard(
+                    icon: Icons.today_rounded,
+                    label: "Today's Classes",
+                    value: todayState.isLoading
+                        ? '...'
+                        : (todayState.data?.length.toString() ?? '—'),
+                    onTap: () => onNavigateToTab(2),
+                  ),
                 ),
-              ];
-
-              if (isNarrow) {
-                return Column(
-                  children: [
-                    cards[0],
-                    const SizedBox(height: 10),
-                    cards[1],
-                  ],
-                );
-              }
-              return Row(
-                children: [
-                  Expanded(child: cards[0]),
-                  const SizedBox(width: 12),
-                  Expanded(child: cards[1]),
-                ],
-              );
-            },
+              ],
+            ),
           ),
           const SizedBox(height: 20),
           Row(
@@ -235,6 +223,8 @@ class _SummaryMetricCard extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
