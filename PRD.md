@@ -148,9 +148,9 @@ All required entities from the specification must be explicitly modeled:
 ```json
 {
   "userId": "stu_001",
-  "email": "alice.student@edu.test",
-  "fullName": "Alice Perera",
-  "studentCode": "CS-2026-001"
+  "email": "it2100076@gmail.com",
+  "fullName": "Jathusagini",
+  "studentCode": "IT2100076"
 }
 ```
 
@@ -230,9 +230,9 @@ All required entities from the specification must be explicitly modeled:
 
 | Attribute | Student A (`stu_001`) | Student B (`stu_002`) |
 | :--- | :--- | :--- |
-| **Name** | Alice Perera | Kasun Silva |
-| **Email** | `alice@edu.test` | `kasun@edu.test` |
-| **Password** | `Password123!` | `Password123!` |
+| **Name** | Jathusagini | Thanusagini |
+| **Email** | `it2100076@gmail.com` | `it24100077@gmail.com` |
+| **Password** | `200377800095` | `200377800096` |
 | **Courses (3 disjoint)** | `CS101` (Intro to Programming), `CS102` (Data Structures), `MA105` (Discrete Math) | `BUS201` (Financial Accounting), `BUS202` (Marketing Principles), `EC204` (Microeconomics) |
 | **Timetable Entries** | 5 entries across active dates (e.g., 3 on Today, 2 on Tomorrow) | 5 completely different entries with different rooms & times |
 | **Attendance Fixtures** | `CS101`: **8/10** (80%), `CS102`: **9/10** (90%), `MA105`: **0/0** (Zero-session state) | `BUS201`: **6/8** (75%), `BUS202`: **10/10** (100%), `EC204`: **4/10** (40%) |
@@ -295,7 +295,7 @@ Provide explicit, documented ways to trigger failures during demos and tests:
 | ID | Requirement | Verification Method |
 | :---: | :--- | :--- |
 | **AC-01** | After a successful fetch, airplane mode shows cached timetable & offline status; initial offline use shows an honest empty/error state. | Manual E2E (Airplane mode) + Automated Repository/Widget test |
-| **AC-02** | Switching user accounts does not reveal the previous user's attendance or cached records (even briefly). | Manual E2E (Alice → Logout → Kasun) + Automated Logout/Cache isolation test |
+| **AC-02** | Switching user accounts does not reveal the previous user's attendance or cached records (even briefly). | Manual E2E (Jathusagini → Logout → Thanusagini) + Automated Logout/Cache isolation test |
 | **AC-03** | A `401` or `timeout` leads to a recoverable state without crashing. | Automated HTTP/ViewModel test + Manual E2E via `/debug/expire-token` and `/debug/mode` |
 | **AC-04** | Timetable date and attendance values match fixtures after refresh. | Automated API + Integration test + Manual E2E |
 
@@ -312,7 +312,7 @@ Every acceptance criterion must be documented in `TEST_EVIDENCE.md` using this e
 
 | Test ID | Preconditions | Action / Input | Expected Result | Actual Result | Pass / Fail |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| `AC-01a` | Logged in as Alice, timetable fetched online | Enable Airplane Mode, open Timetable | Cached timetable, offline badge & last updated timestamp shown | *(Fill after run)* | *(Pass/Fail)* |
+| `AC-01a` | Logged in as Jathusagini, timetable fetched online | Enable Airplane Mode, open Timetable | Cached timetable, offline badge & last updated timestamp shown | *(Fill after run)* | *(Pass/Fail)* |
 
 Also include:
 - Exact CLI commands for running all automated tests (mobile + mock server).

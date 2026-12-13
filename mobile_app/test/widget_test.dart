@@ -38,7 +38,7 @@ class _FakeBackend {
         if (email == 'it2100076@gmail.com' && pass == '200377800095') {
           return http.Response(
             jsonEncode({
-              'token': 'tok_alice',
+              'token': 'tok_student1',
               'user': {
                 'userId': 'stu_001',
                 'email': 'it2100076@gmail.com',
@@ -52,7 +52,7 @@ class _FakeBackend {
         if (email == 'it24100077@gmail.com' && pass == '200377800096') {
           return http.Response(
             jsonEncode({
-              'token': 'tok_kasun',
+              'token': 'tok_student2',
               'user': {
                 'userId': 'stu_002',
                 'email': 'it24100077@gmail.com',
@@ -77,9 +77,9 @@ class _FakeBackend {
       }
 
       final auth = request.headers['Authorization'] ?? '';
-      final isAlice = auth == 'Bearer tok_alice';
-      final isKasun = auth == 'Bearer tok_kasun';
-      if (!isAlice && !isKasun) {
+      final isStudent1 = auth == 'Bearer tok_student1';
+      final isStudent2 = auth == 'Bearer tok_student2';
+      if (!isStudent1 && !isStudent2) {
         return http.Response(jsonEncode({'message': 'Unauthorized'}), 401);
       }
 
@@ -88,7 +88,7 @@ class _FakeBackend {
       }
 
       if (path == '/me/courses') {
-        final courses = isAlice
+        final courses = isStudent1
             ? [
                 {
                   'courseCode': 'CS101',
@@ -129,7 +129,7 @@ class _FakeBackend {
         if (date == emptyDay) {
           return http.Response(jsonEncode({'entries': []}), 200);
         }
-        final entries = isAlice
+        final entries = isStudent1
             ? [
                 {
                   'entryId': 'tt_a_1',
@@ -160,7 +160,7 @@ class _FakeBackend {
       }
 
       if (path == '/me/attendance') {
-        final attendance = isAlice
+        final attendance = isStudent1
             ? [
                 {
                   'userId': 'stu_001',
@@ -365,7 +365,7 @@ void main() {
       );
     }
 
-    // 1. First launch: sign in as Alice online and populate cache
+    // 1. First launch: sign in as Jathusagini online and populate cache
     final firstController = makeFreshController();
     await tester.pumpWidget(AcademicCompanionApp(controller: firstController));
     await tester.pumpAndSettle();

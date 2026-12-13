@@ -34,50 +34,50 @@ async function run() {
       body: JSON.stringify({ email: 'it2100076@gmail.com', password: 'WrongPassword' }),
     });
 
-    // 2. Valid login as Alice
-    const aliceLogin = await call('2. Login as Alice (stu_001)', '/login', {
+    // 2. Valid login as Jathusagini
+    const student1Login = await call('2. Login as Jathusagini (stu_001)', '/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: 'it2100076@gmail.com', password: '200377800095' }),
     });
-    const aliceHeaders = { Authorization: `Bearer ${aliceLogin.body.token}` };
+    const student1Headers = { Authorization: `Bearer ${student1Login.body.token}` };
 
-    // 3. Fetch Alice courses, today timetable, empty day, and attendance
-    await call('3a. Fetch Alice Courses', '/me/courses', { headers: aliceHeaders });
-    await call('3b. Fetch Alice Timetable (Today)', `/me/timetable?date=${today}`, {
-      headers: aliceHeaders,
+    // 3. Fetch Jathusagini courses, today timetable, empty day, and attendance
+    await call('3a. Fetch Jathusagini Courses', '/me/courses', { headers: student1Headers });
+    await call('3b. Fetch Jathusagini Timetable (Today)', `/me/timetable?date=${today}`, {
+      headers: student1Headers,
     });
-    await call('3c. Fetch Alice Timetable (Empty Day)', `/me/timetable?date=${emptyDay}`, {
-      headers: aliceHeaders,
+    await call('3c. Fetch Jathusagini Timetable (Empty Day)', `/me/timetable?date=${emptyDay}`, {
+      headers: student1Headers,
     });
-    await call('3d. Fetch Alice Attendance (includes 8/10 and 0/0)', '/me/attendance', {
-      headers: aliceHeaders,
+    await call('3d. Fetch Jathusagini Attendance (includes 8/10 and 0/0)', '/me/attendance', {
+      headers: student1Headers,
     });
 
-    // 4. Altered request attempting to access Kasun's timetable (403 Forbidden)
+    // 4. Altered request attempting to access Thanusagini's timetable (403 Forbidden)
     await call(
-      '4. Rejected Tampered Request (Alice -> stu_002)',
+      '4. Rejected Tampered Request (Jathusagini -> stu_002)',
       `/me/timetable?date=${today}&userId=stu_002`,
-      { headers: aliceHeaders }
+      { headers: student1Headers }
     );
 
     // 5. Deterministic 401 session expiry + recovery
     await call('5a. Trigger Deterministic Session Expiry', '/debug/expire-token', {
       method: 'POST',
     });
-    await call('5b. Alice Request After Expiry (401)', '/me/courses', {
-      headers: aliceHeaders,
+    await call('5b. Jathusagini Request After Expiry (401)', '/me/courses', {
+      headers: student1Headers,
     });
 
-    // 6. Switch account to Kasun (disjoint courses & attendance)
-    const kasunLogin = await call('6a. Switch Account -> Login as Kasun (stu_002)', '/login', {
+    // 6. Switch account to Thanusagini (disjoint courses & attendance)
+    const student2Login = await call('6a. Switch Account -> Login as Thanusagini (stu_002)', '/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: 'it24100077@gmail.com', password: '200377800096' }),
     });
-    const kasunHeaders = { Authorization: `Bearer ${kasunLogin.body.token}` };
-    await call('6b. Fetch Kasun Courses (Disjoint)', '/me/courses', { headers: kasunHeaders });
-    await call('6c. Fetch Kasun Attendance', '/me/attendance', { headers: kasunHeaders });
+    const student2Headers = { Authorization: `Bearer ${student2Login.body.token}` };
+    await call('6b. Fetch Thanusagini Courses (Disjoint)', '/me/courses', { headers: student2Headers });
+    await call('6c. Fetch Thanusagini Attendance', '/me/attendance', { headers: student2Headers });
 
     // 7. Deterministic timeout simulation + reset
     await call('7a. Enable Deterministic Timeout Mode', '/debug/mode', {
@@ -86,7 +86,7 @@ async function run() {
       body: JSON.stringify({ mode: 'timeout', delayMs: 100 }),
     });
     await call('7b. Request Under Timeout Mode (504)', '/me/attendance', {
-      headers: kasunHeaders,
+      headers: student2Headers,
     });
     await call('7c. Reset Mock Server Environment', '/debug/reset', {
       method: 'POST',

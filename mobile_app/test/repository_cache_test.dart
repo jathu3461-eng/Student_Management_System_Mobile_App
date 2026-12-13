@@ -145,12 +145,12 @@ void main() {
         if (request.url.path == '/login') {
           return http.Response(
             jsonEncode({
-              'token': 'tok_alice',
+              'token': 'tok_student1',
               'user': {
                 'userId': 'stu_001',
-                'email': 'alice@edu.test',
-                'fullName': 'Alice Perera',
-                'studentCode': 'CS-2026-001',
+                'email': 'it2100076@gmail.com',
+                'fullName': 'Jathusagini',
+                'studentCode': 'IT2100076',
               },
             }),
             200,
@@ -183,8 +183,8 @@ void main() {
       );
 
       final session = await repo.login(
-        email: 'alice@edu.test',
-        password: 'Password123!',
+        email: 'it2100076@gmail.com',
+        password: '200377800095',
       );
       await repo.getAttendance(userId: session.user.userId, token: session.token);
 

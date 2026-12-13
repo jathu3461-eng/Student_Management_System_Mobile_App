@@ -2,16 +2,16 @@
 
 ## 1. Fixture Student Accounts (Disjoint Records)
 
-### Student A — Alice Perera (`stu_001`)
-- **Email**: `alice@edu.test`
-- **Password**: `Password123!`
+### Student A — Jathusagini (`stu_001`)
+- **Email**: `it2100076@gmail.com`
+- **Password**: `200377800095`
 - **Courses**: `CS101` (Intro to Programming), `CS102` (Data Structures & Algorithms), `MA105` (Discrete Mathematics)
 - **Timetable**: 3 sessions on `today`, 2 sessions on `tomorrow`, 0 sessions on `today + 2 days` (empty day)
 - **Attendance**: `CS101` (`8/10`, `80%`), `CS102` (`9/10`, `90%`), `MA105` (`0/0`, `percentage: null` → `"No sessions yet"`)
 
-### Student B — Kasun Silva (`stu_002`)
-- **Email**: `kasun@edu.test`
-- **Password**: `Password123!`
+### Student B — Thanusagini (`stu_002`)
+- **Email**: `it24100077@gmail.com`
+- **Password**: `200377800096`
 - **Courses**: `BUS201` (Financial Accounting), `BUS202` (Marketing Principles), `EC204` (Microeconomics)
 - **Timetable**: 3 sessions on `today`, 2 sessions on `tomorrow`, 0 sessions on `today + 2 days` (empty day)
 - **Attendance**: `BUS201` (`6/8`, `75%`), `BUS202` (`10/10`, `100%`), `EC204` (`4/10`, `40%`)
