@@ -13,7 +13,7 @@ void main() {
       );
 
       final login = await api.login(
-        email: 'it2100076@gmail.com',
+        email: 'it24100076@gmail.com',
         password: '200377800095',
       );
       expect(login.user.userId, 'stu_001');
@@ -52,7 +52,7 @@ void main() {
       );
 
       await expectLater(
-        () => api.login(email: 'it2100076@gmail.com', password: 'wrong'),
+        () => api.login(email: 'it24100076@gmail.com', password: 'wrong'),
         throwsA(isA<InvalidCredentialsException>()),
       );
     });

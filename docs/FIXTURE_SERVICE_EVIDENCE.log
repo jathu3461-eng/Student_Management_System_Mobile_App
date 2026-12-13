@@ -6,27 +6,27 @@ Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":1,"activeSessi
 
 === 2. Login as Jathusagini (stu_001) ===
 HTTP 200 POST /login
-Response: {"token":"tok_stu_001_da147cc4d5cb229bcd2e54aec6d80882","user":{"userId":"stu_001","email":"it2100076@gmail.com","fullName":"Jathusagini","studentCode":"IT2100076"}}
+Response: {"token":"tok_stu_001_0ffca97326c11b415e22b68a2733b09b","user":{"userId":"stu_001","email":"it24100076@gmail.com","fullName":"Jathusagini","studentCode":"IT24100076"}}
 Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":2,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-13","tomorrow":"2026-12-14","emptyDay":"2026-12-15"}}
 
 === 3a. Fetch Jathusagini Courses ===
 HTTP 200 GET /me/courses
-Response: {"userId":"stu_001","courses":[{"courseCode":"CS101","title":"Introduction to Programming","instructor":"Dr. Nimal Fernando","credits":3,"description":"Foundational algorithms, control flow, data types, and structured problem solving."},{"courseCode":"CS102","title":"Data Structures & Algorithms","instructor":"Prof. Kavitha Raj","credits":4,"description":"Linear and non-linear data structures, recursion, sorting, and complexity analysis."},{"courseCode":"MA105","title":"Discrete Mathematics","instructor":"Dr. Ruwan Jayasinghe","credits":3,"description":"Propositional logic, set theory, combinatorics, relations, and graph theory."}],"fetchedAt":"2026-12-13T09:42:12.616Z"}
+Response: {"userId":"stu_001","courses":[{"courseCode":"CS101","title":"Introduction to Programming","instructor":"Dr. Nimal Fernando","credits":3,"description":"Foundational algorithms, control flow, data types, and structured problem solving."},{"courseCode":"CS102","title":"Data Structures & Algorithms","instructor":"Prof. Kavitha Raj","credits":4,"description":"Linear and non-linear data structures, recursion, sorting, and complexity analysis."},{"courseCode":"MA105","title":"Discrete Mathematics","instructor":"Dr. Ruwan Jayasinghe","credits":3,"description":"Propositional logic, set theory, combinatorics, relations, and graph theory."}],"fetchedAt":"2026-12-13T09:53:37.515Z"}
 Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":3,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-13","tomorrow":"2026-12-14","emptyDay":"2026-12-15"}}
 
 === 3b. Fetch Jathusagini Timetable (Today) ===
 HTTP 200 GET /me/timetable?date=2026-12-13
-Response: {"userId":"stu_001","date":"2026-12-13","entries":[{"entryId":"tt_a_001","userId":"stu_001","courseCode":"CS101","courseTitle":"Introduction to Programming","localDisplayDate":"2026-12-13","startTime":"09:00","endTime":"10:30","location":"Engineering Block - Room 204","instructor":"Dr. Nimal Fernando"},{"entryId":"tt_a_002","userId":"stu_001","courseCode":"CS102","courseTitle":"Data Structures & Algorithms","localDisplayDate":"2026-12-13","startTime":"11:00","endTime":"12:30","location":"Computing Lab 2","instructor":"Prof. Kavitha Raj"},{"entryId":"tt_a_003","userId":"stu_001","courseCode":"MA105","courseTitle":"Discrete Mathematics","localDisplayDate":"2026-12-13","startTime":"14:00","endTime":"15:30","location":"Science Hall B","instructor":"Dr. Ruwan Jayasinghe"}],"fetchedAt":"2026-12-13T09:42:12.645Z"}
+Response: {"userId":"stu_001","date":"2026-12-13","entries":[{"entryId":"tt_a_001","userId":"stu_001","courseCode":"CS101","courseTitle":"Introduction to Programming","localDisplayDate":"2026-12-13","startTime":"09:00","endTime":"10:30","location":"Engineering Block - Room 204","instructor":"Dr. Nimal Fernando"},{"entryId":"tt_a_002","userId":"stu_001","courseCode":"CS102","courseTitle":"Data Structures & Algorithms","localDisplayDate":"2026-12-13","startTime":"11:00","endTime":"12:30","location":"Computing Lab 2","instructor":"Prof. Kavitha Raj"},{"entryId":"tt_a_003","userId":"stu_001","courseCode":"MA105","courseTitle":"Discrete Mathematics","localDisplayDate":"2026-12-13","startTime":"14:00","endTime":"15:30","location":"Science Hall B","instructor":"Dr. Ruwan Jayasinghe"}],"fetchedAt":"2026-12-13T09:53:37.571Z"}
 Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":4,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-13","tomorrow":"2026-12-14","emptyDay":"2026-12-15"}}
 
 === 3c. Fetch Jathusagini Timetable (Empty Day) ===
 HTTP 200 GET /me/timetable?date=2026-12-15
-Response: {"userId":"stu_001","date":"2026-12-15","entries":[],"fetchedAt":"2026-12-13T09:42:12.648Z"}
+Response: {"userId":"stu_001","date":"2026-12-15","entries":[],"fetchedAt":"2026-12-13T09:53:37.583Z"}
 Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":5,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-13","tomorrow":"2026-12-14","emptyDay":"2026-12-15"}}
 
 === 3d. Fetch Jathusagini Attendance (includes 8/10 and 0/0) ===
 HTTP 200 GET /me/attendance
-Response: {"userId":"stu_001","attendance":[{"userId":"stu_001","courseCode":"CS101","courseTitle":"Introduction to Programming","attendedSessions":8,"totalSessions":10,"percentage":80},{"userId":"stu_001","courseCode":"CS102","courseTitle":"Data Structures & Algorithms","attendedSessions":9,"totalSessions":10,"percentage":90},{"userId":"stu_001","courseCode":"MA105","courseTitle":"Discrete Mathematics","attendedSessions":0,"totalSessions":0,"percentage":null}],"fetchedAt":"2026-12-13T09:42:12.651Z"}
+Response: {"userId":"stu_001","attendance":[{"userId":"stu_001","courseCode":"CS101","courseTitle":"Introduction to Programming","attendedSessions":8,"totalSessions":10,"percentage":80},{"userId":"stu_001","courseCode":"CS102","courseTitle":"Data Structures & Algorithms","attendedSessions":9,"totalSessions":10,"percentage":90},{"userId":"stu_001","courseCode":"MA105","courseTitle":"Discrete Mathematics","attendedSessions":0,"totalSessions":0,"percentage":null}],"fetchedAt":"2026-12-13T09:53:37.591Z"}
 Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":6,"activeSessionUsers":["stu_001"],"fixtureDates":{"today":"2026-12-13","tomorrow":"2026-12-14","emptyDay":"2026-12-15"}}
 
 === 4. Rejected Tampered Request (Jathusagini -> stu_002) ===
@@ -46,17 +46,17 @@ Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":8,"activeSessi
 
 === 6a. Switch Account -> Login as Thanusagini (stu_002) ===
 HTTP 200 POST /login
-Response: {"token":"tok_stu_002_165831c24745db7dcf103299653cd2ad","user":{"userId":"stu_002","email":"it24100077@gmail.com","fullName":"Thanusagini","studentCode":"IT24100077"}}
+Response: {"token":"tok_stu_002_911c98ebb9cf7ffe8b0ecf0822d28a10","user":{"userId":"stu_002","email":"it24100077@gmail.com","fullName":"Thanusagini","studentCode":"IT24100077"}}
 Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":9,"activeSessionUsers":["stu_002"],"fixtureDates":{"today":"2026-12-13","tomorrow":"2026-12-14","emptyDay":"2026-12-15"}}
 
 === 6b. Fetch Thanusagini Courses (Disjoint) ===
 HTTP 200 GET /me/courses
-Response: {"userId":"stu_002","courses":[{"courseCode":"BUS201","title":"Financial Accounting","instructor":"Ms. Dilani Perera","credits":3,"description":"Core accounting principles, ledgers, balance sheets, and financial statement analysis."},{"courseCode":"BUS202","title":"Marketing Principles","instructor":"Mr. Suresh Bandara","credits":3,"description":"Consumer behavior, market segmentation, positioning, and brand strategy."},{"courseCode":"EC204","title":"Microeconomics","instructor":"Dr. Anura Wijesekera","credits":3,"description":"Supply and demand, elasticity, market structures, and resource allocation."}],"fetchedAt":"2026-12-13T09:42:12.663Z"}
+Response: {"userId":"stu_002","courses":[{"courseCode":"BUS201","title":"Financial Accounting","instructor":"Ms. Dilani Perera","credits":3,"description":"Core accounting principles, ledgers, balance sheets, and financial statement analysis."},{"courseCode":"BUS202","title":"Marketing Principles","instructor":"Mr. Suresh Bandara","credits":3,"description":"Consumer behavior, market segmentation, positioning, and brand strategy."},{"courseCode":"EC204","title":"Microeconomics","instructor":"Dr. Anura Wijesekera","credits":3,"description":"Supply and demand, elasticity, market structures, and resource allocation."}],"fetchedAt":"2026-12-13T09:53:37.636Z"}
 Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":10,"activeSessionUsers":["stu_002"],"fixtureDates":{"today":"2026-12-13","tomorrow":"2026-12-14","emptyDay":"2026-12-15"}}
 
 === 6c. Fetch Thanusagini Attendance ===
 HTTP 200 GET /me/attendance
-Response: {"userId":"stu_002","attendance":[{"userId":"stu_002","courseCode":"BUS201","courseTitle":"Financial Accounting","attendedSessions":6,"totalSessions":8,"percentage":75},{"userId":"stu_002","courseCode":"BUS202","courseTitle":"Marketing Principles","attendedSessions":10,"totalSessions":10,"percentage":100},{"userId":"stu_002","courseCode":"EC204","courseTitle":"Microeconomics","attendedSessions":4,"totalSessions":10,"percentage":40}],"fetchedAt":"2026-12-13T09:42:12.666Z"}
+Response: {"userId":"stu_002","attendance":[{"userId":"stu_002","courseCode":"BUS201","courseTitle":"Financial Accounting","attendedSessions":6,"totalSessions":8,"percentage":75},{"userId":"stu_002","courseCode":"BUS202","courseTitle":"Marketing Principles","attendedSessions":10,"totalSessions":10,"percentage":100},{"userId":"stu_002","courseCode":"EC204","courseTitle":"Microeconomics","attendedSessions":4,"totalSessions":10,"percentage":40}],"fetchedAt":"2026-12-13T09:53:37.648Z"}
 Fixture Server State: {"mode":"normal","delayMs":0,"requestCount":11,"activeSessionUsers":["stu_002"],"fixtureDates":{"today":"2026-12-13","tomorrow":"2026-12-14","emptyDay":"2026-12-15"}}
 
 === 7a. Enable Deterministic Timeout Mode ===

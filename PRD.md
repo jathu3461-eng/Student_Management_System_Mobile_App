@@ -148,9 +148,9 @@ All required entities from the specification must be explicitly modeled:
 ```json
 {
   "userId": "stu_001",
-  "email": "it2100076@gmail.com",
+  "email": "it24100076@gmail.com",
   "fullName": "Jathusagini",
-  "studentCode": "IT2100076"
+  "studentCode": "IT24100076"
 }
 ```
 
@@ -231,7 +231,7 @@ All required entities from the specification must be explicitly modeled:
 | Attribute | Student A (`stu_001`) | Student B (`stu_002`) |
 | :--- | :--- | :--- |
 | **Name** | Jathusagini | Thanusagini |
-| **Email** | `it2100076@gmail.com` | `it24100077@gmail.com` |
+| **Email** | `it24100076@gmail.com` | `it24100077@gmail.com` |
 | **Password** | `200377800095` | `200377800096` |
 | **Courses (3 disjoint)** | `CS101` (Intro to Programming), `CS102` (Data Structures), `MA105` (Discrete Math) | `BUS201` (Financial Accounting), `BUS202` (Marketing Principles), `EC204` (Microeconomics) |
 | **Timetable Entries** | 5 entries across active dates (e.g., 3 on Today, 2 on Tomorrow) | 5 completely different entries with different rooms & times |

@@ -51,7 +51,7 @@ Two students with **completely disjoint courses, timetables, and attendance**:
 
 | Student | Email | Password | Courses (3 each) | Timetable (5 entries each) | Attendance |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Jathusagini** (`stu_001`) | `it2100076@gmail.com` | `200377800095` | `CS101`, `CS102`, `MA105` | 3 on **Today**, 2 on **Tomorrow**, 0 on **Today + 2** (empty day) | `CS101`: **8/10 (80%)**, `CS102`: 9/10 (90%), `MA105`: **0/0 (No sessions yet)** |
+| **Jathusagini** (`stu_001`) | `it24100076@gmail.com` | `200377800095` | `CS101`, `CS102`, `MA105` | 3 on **Today**, 2 on **Tomorrow**, 0 on **Today + 2** (empty day) | `CS101`: **8/10 (80%)**, `CS102`: 9/10 (90%), `MA105`: **0/0 (No sessions yet)** |
 | **Thanusagini** (`stu_002`) | `it24100077@gmail.com` | `200377800096` | `BUS201`, `BUS202`, `EC204` | 3 on **Today**, 2 on **Tomorrow**, 0 on **Today + 2** (empty day) | `BUS201`: 6/8 (75%), `BUS202`: 10/10 (100%), `EC204`: 4/10 (40%) |
 
 ---

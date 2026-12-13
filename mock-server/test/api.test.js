@@ -35,7 +35,7 @@ describe('Academic Student Companion Mock API', () => {
   }
 
   it('authenticates both fixture accounts and rejects invalid credentials with 401', async () => {
-    const student1 = await login('it2100076@gmail.com', '200377800095');
+    const student1 = await login('it24100076@gmail.com', '200377800095');
     assert.equal(student1.status, 200);
     assert.equal(student1.body.user.userId, 'stu_001');
     assert.ok(student1.body.token);
@@ -44,13 +44,13 @@ describe('Academic Student Companion Mock API', () => {
     assert.equal(student2.status, 200);
     assert.equal(student2.body.user.userId, 'stu_002');
 
-    const bad = await login('it2100076@gmail.com', 'WrongPass');
+    const bad = await login('it24100076@gmail.com', 'WrongPass');
     assert.equal(bad.status, 401);
     assert.equal(bad.body.error, 'INVALID_CREDENTIALS');
   });
 
   it('returns disjoint courses and attendance (including 8/10 and 0/0) per student', async () => {
-    const student1 = await login('it2100076@gmail.com', '200377800095');
+    const student1 = await login('it24100076@gmail.com', '200377800095');
     const student2 = await login('it24100077@gmail.com', '200377800096');
 
     const student1CoursesRes = await fetch(`${baseUrl}/me/courses`, {
@@ -84,7 +84,7 @@ describe('Academic Student Companion Mock API', () => {
   });
 
   it('enforces server-side ownership and blocks altered requests for another student (403)', async () => {
-    const student1 = await login('it2100076@gmail.com', '200377800095');
+    const student1 = await login('it24100076@gmail.com', '200377800095');
 
     const tamperedQuery = await fetch(`${baseUrl}/me/timetable?userId=stu_002`, {
       headers: { Authorization: `Bearer ${student1.body.token}` },
@@ -101,7 +101,7 @@ describe('Academic Student Companion Mock API', () => {
     const health = await (await fetch(`${baseUrl}/health`)).json();
     const { today, emptyDay } = health.fixtureDates;
 
-    const student1 = await login('it2100076@gmail.com', '200377800095');
+    const student1 = await login('it24100076@gmail.com', '200377800095');
     const todayRes = await fetch(`${baseUrl}/me/timetable?date=${today}`, {
       headers: { Authorization: `Bearer ${student1.body.token}` },
     });
@@ -120,7 +120,7 @@ describe('Academic Student Companion Mock API', () => {
   });
 
   it('supports deterministic 401 expiry, logout invalidation, and timeout simulation', async () => {
-    const student1 = await login('it2100076@gmail.com', '200377800095');
+    const student1 = await login('it24100076@gmail.com', '200377800095');
 
     // Deterministic 401 via /debug/expire-token
     await fetch(`${baseUrl}/debug/expire-token`, { method: 'POST' });
@@ -130,7 +130,7 @@ describe('Academic Student Companion Mock API', () => {
     assert.equal(expiredRes.status, 401);
 
     // Re-login and logout invalidates token
-    const student1Relogin = await login('it2100076@gmail.com', '200377800095');
+    const student1Relogin = await login('it24100076@gmail.com', '200377800095');
     const logoutRes = await fetch(`${baseUrl}/logout`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${student1Relogin.body.token}` },
@@ -143,7 +143,7 @@ describe('Academic Student Companion Mock API', () => {
     assert.equal(afterLogout.status, 401);
 
     // Deterministic timeout mode (short delay in test)
-    const student1Timeout = await login('it2100076@gmail.com', '200377800095');
+    const student1Timeout = await login('it24100076@gmail.com', '200377800095');
     await fetch(`${baseUrl}/debug/mode`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

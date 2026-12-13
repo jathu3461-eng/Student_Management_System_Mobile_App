@@ -17,10 +17,10 @@ class EmbeddedMockHttpClient extends http.BaseClient {
   static const List<Map<String, String>> _users = [
     {
       'userId': 'stu_001',
-      'email': 'it2100076@gmail.com',
+      'email': 'it24100076@gmail.com',
       'password': '200377800095',
       'fullName': 'Jathusagini',
-      'studentCode': 'IT2100076',
+      'studentCode': 'IT24100076',
     },
     {
       'userId': 'stu_002',

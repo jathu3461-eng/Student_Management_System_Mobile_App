@@ -3,7 +3,7 @@
 ## 1. Fixture Student Accounts (Disjoint Records)
 
 ### Student A — Jathusagini (`stu_001`)
-- **Email**: `it2100076@gmail.com`
+- **Email**: `it24100076@gmail.com`
 - **Password**: `200377800095`
 - **Courses**: `CS101` (Intro to Programming), `CS102` (Data Structures & Algorithms), `MA105` (Discrete Mathematics)
 - **Timetable**: 3 sessions on `today`, 2 sessions on `tomorrow`, 0 sessions on `today + 2 days` (empty day)

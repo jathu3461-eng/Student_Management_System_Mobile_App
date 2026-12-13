@@ -35,15 +35,15 @@ class _FakeBackend {
         final body = jsonDecode(request.body) as Map<String, dynamic>;
         final email = body['email'] as String;
         final pass = body['password'] as String;
-        if (email == 'it2100076@gmail.com' && pass == '200377800095') {
+        if (email == 'it24100076@gmail.com' && pass == '200377800095') {
           return http.Response(
             jsonEncode({
               'token': 'tok_student1',
               'user': {
                 'userId': 'stu_001',
-                'email': 'it2100076@gmail.com',
+                'email': 'it24100076@gmail.com',
                 'fullName': 'Jathusagini',
-                'studentCode': 'IT2100076',
+                'studentCode': 'IT24100076',
               },
             }),
             200,
@@ -224,7 +224,7 @@ void main() {
     // Sign in as Jathusagini
     await tester.enterText(
       find.byKey(const Key('login_email_field')),
-      'it2100076@gmail.com',
+      'it24100076@gmail.com',
     );
     await tester.enterText(
       find.byKey(const Key('login_password_field')),
@@ -270,7 +270,7 @@ void main() {
     // Login Jathusagini online
     await tester.enterText(
       find.byKey(const Key('login_email_field')),
-      'it2100076@gmail.com',
+      'it24100076@gmail.com',
     );
     await tester.enterText(
       find.byKey(const Key('login_password_field')),
@@ -327,7 +327,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const Key('login_email_field')),
-      'it2100076@gmail.com',
+      'it24100076@gmail.com',
     );
     await tester.enterText(
       find.byKey(const Key('login_password_field')),
@@ -372,7 +372,7 @@ void main() {
 
     await tester.enterText(
       find.byKey(const Key('login_email_field')),
-      'it2100076@gmail.com',
+      'it24100076@gmail.com',
     );
     await tester.enterText(
       find.byKey(const Key('login_password_field')),

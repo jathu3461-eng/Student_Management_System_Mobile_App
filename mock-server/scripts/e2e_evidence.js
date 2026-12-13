@@ -31,14 +31,14 @@ async function run() {
     await call('1. Rejected Login (Invalid Credentials)', '/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'it2100076@gmail.com', password: 'WrongPassword' }),
+      body: JSON.stringify({ email: 'it24100076@gmail.com', password: 'WrongPassword' }),
     });
 
     // 2. Valid login as Jathusagini
     const student1Login = await call('2. Login as Jathusagini (stu_001)', '/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'it2100076@gmail.com', password: '200377800095' }),
+      body: JSON.stringify({ email: 'it24100076@gmail.com', password: '200377800095' }),
     });
     const student1Headers = { Authorization: `Bearer ${student1Login.body.token}` };
 
