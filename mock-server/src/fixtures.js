@@ -27,17 +27,17 @@ function buildFixtures() {
   const users = [
     {
       userId: 'stu_001',
-      email: 'alice@edu.test',
-      password: 'Password123!',
-      fullName: 'Alice Perera',
-      studentCode: 'CS-2026-001',
+      email: 'it2100076@gmail.com',
+      password: '200377800095',
+      fullName: 'Jathusagini',
+      studentCode: 'IT2100076',
     },
     {
       userId: 'stu_002',
-      email: 'kasun@edu.test',
-      password: 'Password123!',
-      fullName: 'Kasun Silva',
-      studentCode: 'BUS-2026-042',
+      email: 'it24100077@gmail.com',
+      password: '200377800096',
+      fullName: 'Thanusagini',
+      studentCode: 'IT24100077',
     },
   ];
 

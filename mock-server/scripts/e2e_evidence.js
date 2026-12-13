@@ -31,14 +31,14 @@ async function run() {
     await call('1. Rejected Login (Invalid Credentials)', '/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'alice@edu.test', password: 'WrongPassword' }),
+      body: JSON.stringify({ email: 'it2100076@gmail.com', password: 'WrongPassword' }),
     });
 
     // 2. Valid login as Alice
     const aliceLogin = await call('2. Login as Alice (stu_001)', '/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'alice@edu.test', password: 'Password123!' }),
+      body: JSON.stringify({ email: 'it2100076@gmail.com', password: '200377800095' }),
     });
     const aliceHeaders = { Authorization: `Bearer ${aliceLogin.body.token}` };
 
@@ -73,7 +73,7 @@ async function run() {
     const kasunLogin = await call('6a. Switch Account -> Login as Kasun (stu_002)', '/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'kasun@edu.test', password: 'Password123!' }),
+      body: JSON.stringify({ email: 'it24100077@gmail.com', password: '200377800096' }),
     });
     const kasunHeaders = { Authorization: `Bearer ${kasunLogin.body.token}` };
     await call('6b. Fetch Kasun Courses (Disjoint)', '/me/courses', { headers: kasunHeaders });

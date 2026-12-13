@@ -35,35 +35,29 @@ class _FakeBackend {
         final body = jsonDecode(request.body) as Map<String, dynamic>;
         final email = body['email'] as String;
         final pass = body['password'] as String;
-        if (pass != 'Password123!') {
-          return http.Response(
-            jsonEncode({'message': 'Invalid email or password.'}),
-            401,
-          );
-        }
-        if (email == 'alice@edu.test') {
+        if (email == 'it2100076@gmail.com' && pass == '200377800095') {
           return http.Response(
             jsonEncode({
               'token': 'tok_alice',
               'user': {
                 'userId': 'stu_001',
-                'email': 'alice@edu.test',
-                'fullName': 'Alice Perera',
-                'studentCode': 'CS-2026-001',
+                'email': 'it2100076@gmail.com',
+                'fullName': 'Jathusagini',
+                'studentCode': 'IT2100076',
               },
             }),
             200,
           );
         }
-        if (email == 'kasun@edu.test') {
+        if (email == 'it24100077@gmail.com' && pass == '200377800096') {
           return http.Response(
             jsonEncode({
               'token': 'tok_kasun',
               'user': {
                 'userId': 'stu_002',
-                'email': 'kasun@edu.test',
-                'fullName': 'Kasun Silva',
-                'studentCode': 'BUS-2026-042',
+                'email': 'it24100077@gmail.com',
+                'fullName': 'Thanusagini',
+                'studentCode': 'IT24100077',
               },
             }),
             200,
@@ -227,14 +221,20 @@ void main() {
     await tester.pumpWidget(AcademicCompanionApp(controller: controller));
     await tester.pumpAndSettle();
 
-    // Sign in as Alice
-    await tester.tap(find.byKey(const Key('demo_fill_alice')));
-    await tester.pump();
+    // Sign in as Jathusagini
+    await tester.enterText(
+      find.byKey(const Key('login_email_field')),
+      'it2100076@gmail.com',
+    );
+    await tester.enterText(
+      find.byKey(const Key('login_password_field')),
+      '200377800095',
+    );
     await tester.tap(find.byKey(const Key('login_submit_button')));
     await tester.pumpAndSettle();
 
-    // Home shows Alice's name, 3 courses, and today's class
-    expect(find.text('Alice Perera'), findsOneWidget);
+    // Home shows Jathusagini's name, 3 courses, and today's class
+    expect(find.text('Jathusagini'), findsOneWidget);
     expect(find.text('3'), findsOneWidget);
     expect(find.textContaining('CS101'), findsWidgets);
 
@@ -267,12 +267,18 @@ void main() {
     await tester.pumpWidget(AcademicCompanionApp(controller: controller));
     await tester.pumpAndSettle();
 
-    // Login Alice online
-    await tester.tap(find.byKey(const Key('demo_fill_alice')));
-    await tester.pump();
+    // Login Jathusagini online
+    await tester.enterText(
+      find.byKey(const Key('login_email_field')),
+      'it2100076@gmail.com',
+    );
+    await tester.enterText(
+      find.byKey(const Key('login_password_field')),
+      '200377800095',
+    );
     await tester.tap(find.byKey(const Key('login_submit_button')));
     await tester.pumpAndSettle();
-    expect(find.text('Alice Perera'), findsOneWidget);
+    expect(find.text('Jathusagini'), findsOneWidget);
 
     // AC-01: Switch offline and refresh -> cached data + offline indicator shown
     backend.offline = true;
@@ -289,15 +295,21 @@ void main() {
     expect(find.text('Sign In'), findsOneWidget);
     expect(find.textContaining('session expired'), findsOneWidget);
 
-    // AC-02: Login as Kasun -> zero Alice data present
+    // AC-02: Login as Thanusagini -> zero Jathusagini data present
     backend.force401 = false;
-    await tester.tap(find.byKey(const Key('demo_fill_kasun')));
-    await tester.pump();
+    await tester.enterText(
+      find.byKey(const Key('login_email_field')),
+      'it24100077@gmail.com',
+    );
+    await tester.enterText(
+      find.byKey(const Key('login_password_field')),
+      '200377800096',
+    );
     await tester.tap(find.byKey(const Key('login_submit_button')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Kasun Silva'), findsOneWidget);
-    expect(find.text('Alice Perera'), findsNothing);
+    expect(find.text('Thanusagini'), findsOneWidget);
+    expect(find.text('Jathusagini'), findsNothing);
     expect(find.textContaining('CS101'), findsNothing);
     expect(find.textContaining('BUS201'), findsWidgets);
   });
@@ -313,8 +325,14 @@ void main() {
 
     await tester.pumpWidget(AcademicCompanionApp(controller: controller));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('demo_fill_alice')));
-    await tester.pump();
+    await tester.enterText(
+      find.byKey(const Key('login_email_field')),
+      'it2100076@gmail.com',
+    );
+    await tester.enterText(
+      find.byKey(const Key('login_password_field')),
+      '200377800095',
+    );
     await tester.tap(find.byKey(const Key('login_submit_button')));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
@@ -352,11 +370,17 @@ void main() {
     await tester.pumpWidget(AcademicCompanionApp(controller: firstController));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('demo_fill_alice')));
-    await tester.pump();
+    await tester.enterText(
+      find.byKey(const Key('login_email_field')),
+      'it2100076@gmail.com',
+    );
+    await tester.enterText(
+      find.byKey(const Key('login_password_field')),
+      '200377800095',
+    );
     await tester.tap(find.byKey(const Key('login_submit_button')));
     await tester.pumpAndSettle();
-    expect(find.text('Alice Perera'), findsOneWidget);
+    expect(find.text('Jathusagini'), findsOneWidget);
     expect(find.text('Offline • Showing cached data'), findsNothing);
 
     // 2. Simulate OS process kill & relaunch while device is in Airplane Mode
@@ -371,7 +395,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Session & cached data survive restart with honest offline indicator
-    expect(find.text('Alice Perera'), findsOneWidget);
+    expect(find.text('Jathusagini'), findsOneWidget);
     expect(find.text('Offline • Showing cached data'), findsOneWidget);
     expect(find.textContaining('Last updated:'), findsOneWidget);
 

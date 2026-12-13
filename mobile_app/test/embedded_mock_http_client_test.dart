@@ -6,18 +6,18 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('EmbeddedMockHttpClient', () {
-    test('authenticates Alice and serves disjoint academic fixtures', () async {
+    test('authenticates Jathusagini and serves disjoint academic fixtures', () async {
       final api = ApiClient(
         baseUrl: 'http://embedded.local',
         httpClient: EmbeddedMockHttpClient(),
       );
 
       final login = await api.login(
-        email: 'alice@edu.test',
-        password: 'Password123!',
+        email: 'it2100076@gmail.com',
+        password: '200377800095',
       );
       expect(login.user.userId, 'stu_001');
-      expect(login.user.fullName, 'Alice Perera');
+      expect(login.user.fullName, 'Jathusagini');
 
       final courses = await api.fetchCourses(login.token);
       expect(courses.map((c) => c.courseCode), ['CS101', 'CS102', 'MA105']);
@@ -52,9 +52,26 @@ void main() {
       );
 
       await expectLater(
-        () => api.login(email: 'alice@edu.test', password: 'wrong'),
+        () => api.login(email: 'it2100076@gmail.com', password: 'wrong'),
         throwsA(isA<InvalidCredentialsException>()),
       );
+    });
+
+    test('authenticates Thanusagini with second fixture account', () async {
+      final api = ApiClient(
+        baseUrl: 'http://embedded.local',
+        httpClient: EmbeddedMockHttpClient(),
+      );
+
+      final login = await api.login(
+        email: 'it24100077@gmail.com',
+        password: '200377800096',
+      );
+      expect(login.user.userId, 'stu_002');
+      expect(login.user.fullName, 'Thanusagini');
+
+      final courses = await api.fetchCourses(login.token);
+      expect(courses.map((c) => c.courseCode), ['BUS201', 'BUS202', 'EC204']);
     });
   });
 }

@@ -32,12 +32,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _fillDemoAccount(String email) {
-    _emailController.text = email;
-    _passwordController.text = 'Password123!';
-    setState(() {});
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -111,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   autofillHints: const [AutofillHints.email],
                                   decoration: const InputDecoration(
                                     labelText: 'Student Email',
-                                    hintText: 'alice@edu.test',
+                                    hintText: 'Enter your student email',
                                     prefixIcon: Icon(Icons.email_outlined),
                                   ),
                                   validator: (value) {
@@ -177,38 +171,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 18),
-                      Text(
-                        'Demo Fixture Accounts (Tap to fill)',
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 10,
-                        runSpacing: 8,
-                        children: [
-                          ActionChip(
-                            key: const Key('demo_fill_alice'),
-                            avatar: const Icon(Icons.person_outline, size: 18),
-                            label: const Text('Alice (CS)'),
-                            onPressed: loading
-                                ? null
-                                : () => _fillDemoAccount('alice@edu.test'),
-                          ),
-                          ActionChip(
-                            key: const Key('demo_fill_kasun'),
-                            avatar: const Icon(Icons.person_outline, size: 18),
-                            label: const Text('Kasun (BUS)'),
-                            onPressed: loading
-                                ? null
-                                : () => _fillDemoAccount('kasun@edu.test'),
-                          ),
-                        ],
                       ),
                     ],
                   );
